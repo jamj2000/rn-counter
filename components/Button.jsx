@@ -1,8 +1,7 @@
-import { useState } from 'react';
-import { Text, Pressable, StyleSheet, TouchableOpacity } from 'react-native';
+import { Text, Pressable, StyleSheet } from 'react-native';
 
 
-export default function FAB({
+export default function Button({
   label,
   onPress,
   onLongPress,
@@ -14,7 +13,7 @@ export default function FAB({
     <Pressable
       style={({ pressed }) => [
         styles.floatingButton,
-        position === 'right' ? styles.positionRight : styles.positionLeft,
+        position === 'right' ? styles.positionRight : position === 'center' ? styles.positionCenter : styles.positionLeft,
         pressed ? { opacity: 0.7 } : { opacity: 1 },
       ]}
       onPress={onPress}
@@ -39,11 +38,14 @@ const styles = StyleSheet.create({
     elevation: 3,
     shadowRadius: 4,
   },
-
-  positionRight: {
-    right: 20,
-  },
   positionLeft: {
     left: 20,
   },
+  positionCenter: {
+    bottom: 20,
+  },
+  positionRight: {
+    right: 20,
+  },
+
 });

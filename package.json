@@ -1,5 +1,5 @@
 {
-  "name": "expo-counter-app",
+  "name": "counter",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
